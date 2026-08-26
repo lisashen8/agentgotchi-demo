@@ -12,22 +12,21 @@ It can eat quantum treats, rest in standby mode, share spontaneous concise thoug
 The application is built on a streamlined, high-performance Python runtime:
 
 ```mermaid
-%%{init: {"themeVariables": {"fontSize": "11px", "fontFamily": "arial"}}}%%
 flowchart TD
     User([User / Web Browser])
 
-    subgraph CloudRun["Google Cloud Run Instance"]
+    subgraph CloudRun [" Google Cloud Run Instance "]
         direction TB
         
-        Streamlit["Streamlit UI (app.py)<br>State Management & Rendering"]
+        Streamlit["Streamlit UI (app.py)<br/>State Management<br/>& Rendering"]
         
-        ADK["ADK Agent Engine (adk_agent.py)<br>AI Personality & Decision Making"]
+        ADK["ADK Agent Engine (adk_agent.py)<br/>AI Personality<br/>& Decision Making"]
         
-        subgraph SandboxEnv["Cloud Run Nested Sandbox ('sandbox do')"]
-            UntrustedCode["Untrusted Python Subprocess<br>(Isolated File System & Network)"]
+        subgraph SandboxEnv [" Cloud Run Nested Sandbox ('sandbox do') "]
+            UntrustedCode["Untrusted Python Subprocess<br/>(Isolated FS & Network)"]
         end
         
-        Tools["Agent Tools (agent.py)<br>(Feed, Rest, Play)"]
+        Tools["Agent Tools (agent.py)<br/>(Feed, Rest, Play)"]
         
         %% Internal Connections
         Streamlit <-->|User Inputs & Clicks| ADK
@@ -36,19 +35,19 @@ flowchart TD
         Tools -->|Tool Execution| SandboxEnv
     end
 
-    Gemini[("Google Gemini API")]
+    Gemini[("Gemini Model")]
 
     %% External Connections
     User <-->|HTTP/WebSockets| Streamlit
     ADK <-->|Prompts & Streaming| Gemini
     
     %% Styling
-    style CloudRun fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#fff,font-size:12px
-    style SandboxEnv fill:#7f1d1d,stroke:#ef4444,stroke-width:2px,color:#fff,font-size:12px
-    style Streamlit fill:#0f172a,stroke:#38bdf8,color:#fff,font-size:11px
-    style ADK fill:#0f172a,stroke:#a855f7,color:#fff,font-size:11px
-    style Tools fill:#0f172a,stroke:#10b981,color:#fff,font-size:11px
-    style UntrustedCode fill:#450a0a,stroke:#f87171,color:#fff,font-size:11px
+    style CloudRun fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#fff
+    style SandboxEnv fill:#7f1d1d,stroke:#ef4444,stroke-width:2px,color:#fff
+    style Streamlit fill:#0f172a,stroke:#38bdf8,color:#fff
+    style ADK fill:#0f172a,stroke:#a855f7,color:#fff
+    style Tools fill:#0f172a,stroke:#10b981,color:#fff
+    style UntrustedCode fill:#450a0a,stroke:#f87171,color:#fff
 ```
 
 ---
@@ -131,7 +130,7 @@ gcloud beta run deploy agentgotchi-cloudrun \
 ```
 *(Note: The `--sandbox-launcher` flag mounts the `sandbox` binary inside your Cloud Run container at runtime, enabling untrusted Python code execution in isolated gVisor sandboxes via `sandbox do`.)*
 
-*(Note: `GEMINI_API_KEY` is passed as an environment variable here specifically to demonstrate the sandbox security isolation feature (proving untrusted scripts cannot read host environment variables). In standard production deployments, you can authenticate Gemini API calls via Vertex AI using the Cloud Run Service Account identity instead of an API key.)*
+*(Note: `SECRET_API_KEY` is passed as an environment variable here specifically to demonstrate the sandbox security isolation feature (proving untrusted scripts cannot read host environment variables). In standard production deployments, you can authenticate Gemini API calls via Vertex AI using the Cloud Run Service Account identity instead of an API key.)*
 
 ### 3. Alternative: Deploy as a Cloud Run Instance (Private Preview)
 If you have access to Cloud Run Instances, you can deploy Agentgotchi as a long-lived VM Instance instead of an autoscaled Service:
