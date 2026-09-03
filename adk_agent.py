@@ -122,6 +122,11 @@ def send_adk_message(prompt: str, runner_inst, session_svc, skip_user_append: bo
         st.session_state.chat_history.append({"role": "assistant", "content": reply})
         st.session_state.pet["thoughts"].insert(0, f"[{datetime.now().strftime('%H:%M:%S')}] 🤖 ADK Agent: {reply}")
     except Exception as ex:
+        import traceback
+        import sys
+        print(f"ADK Agent Exception: {ex}", file=sys.stderr)
+        traceback.print_exc(file=sys.stderr)
+        
         pet = st.session_state.pet
         p_lower = prompt.lower()
         if "feed" in p_lower or "eat" in p_lower or "treat" in p_lower:

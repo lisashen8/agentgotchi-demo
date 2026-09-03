@@ -126,28 +126,22 @@ gcloud beta run deploy agentgotchi-cloudrun \
   --region $REGION \
   --project $PROJECT_ID \
   --allow-unauthenticated \
-  --set-env-vars SECRET_API_KEY=top-secret-value,GOOGLE_GENAI_USE_VERTEXAI=1,GEMINI_MODEL=gemini-3.6-flash \
+  --set-env-vars SECRET_API_KEY=top-secret-value,GOOGLE_GENAI_USE_VERTEXAI=1,GEMINI_MODEL=gemini-3.5-flash \
   --sandbox-launcher
 ```
 *(Note: The `--sandbox-launcher` flag mounts the `sandbox` binary inside your Cloud Run container at runtime, enabling untrusted Python code execution in isolated gVisor sandboxes via `sandbox do`.)*
 
-*(Note: `GEMINI_API_KEY` is passed as an environment variable here specifically to demonstrate the sandbox security isolation feature (proving untrusted scripts cannot read host environment variables). In standard production deployments, you can authenticate Gemini API calls via Vertex AI using the Cloud Run Service Account identity instead of an API key.)*
 
-### 3. Alternative: Deploy as a Cloud Run Instance (Private Preview)
-If you have access to Cloud Run Instances, you can deploy Agentgotchi as a long-lived VM Instance instead of an autoscaled Service:
+### 3. Alternative: Deploy as a Cloud Run Instance (Public Preview)
+If you have access to Cloud Run Instances, you can deploy Agentgotchi as a non-autoscaled, cost-effective, long-lived VM Instance instead of an autoscaled Service:
 
 1. **Create the Instance:**
    ```bash
-   gcloud alpha run instances create agentgotchi-instance \
+   gcloud beta run instances create agentgotchi-instance \
      --image="YOUR_IMAGE_URL_HERE" \
      --region us-west1 \
      --port=8080 \
      --set-env-vars SECRET_API_KEY=top-secret-value,GOOGLE_GENAI_USE_VERTEXAI=1 \
-     --sandbox-launcher
-   ```
-2. **Allow Unauthenticated Access:**
-   ```bash
-   gcloud alpha run instances update agentgotchi-instance \
-     --region us-west1 \
+     --sandbox-launcher \
      --no-invoker-iam-check
    ```

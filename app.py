@@ -3,7 +3,18 @@ app.py
 The main frontend entry point for the application. Uses Streamlit to render the dashboard, manage button clicks, and synchronize the UI with the pet's underlying state.
 """
 import time
+import os
 import streamlit as st
+
+# Load environment variables from .env file if present
+try:
+    with open(".env") as f:
+        for line in f:
+            if line.strip() and not line.startswith("#"):
+                key, value = line.strip().split("=", 1)
+                os.environ.setdefault(key, value)
+except FileNotFoundError:
+    pass
 
 from pet_model import init_pet_state
 from adk_agent import init_adk_agent, send_adk_message, get_model_display_name, ensure_adk_session
@@ -131,7 +142,7 @@ with col_pet:
         st.rerun()
 
     if b4.button("🧠 AI Thought", disabled=is_waiting):
-        prompt = "Share a spontaneous thought within 100 words about living inside a Cloud Run nested code execution sandbox. DO NOT invoke any tools."
+        prompt = "Share a spontaneous thought in 1-2 sentences related to Cloud Run. DO NOT invoke any tools."
         st.session_state.chat_history.append({"role": "user", "content": prompt})
         st.session_state["pending_prompt"] = prompt
         st.session_state.pet["disable_tools"] = True
