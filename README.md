@@ -133,7 +133,7 @@ gcloud beta run deploy agentgotchi-cloudrun \
 
 
 ### 3. Alternative: Deploy as a Cloud Run Instance (Public Preview)
-If you have access to Cloud Run Instances, you can deploy Agentgotchi as a non-autoscaled, cost-effective, long-lived VM Instance instead of an autoscaled Service:
+You can deploy Agentgotchi as a non-autoscaled, cost-effective, long-lived VM Instance instead of an autoscaled Service:
 
 1. **Create the Instance:**
    ```bash
