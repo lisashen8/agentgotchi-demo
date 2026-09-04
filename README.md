@@ -2,9 +2,11 @@
 
 ![Agentgotchi UI](assets/agentgotchi_ui.png)
 ## What is this app?
-**Agentgotchi** is an AI-powered virtual companion that lives in Google Cloud Run! Powered by the **Google Agent Development Kit (ADK)** and **Gemini Flash Models**, Agentgotchi features an autonomous brain that tracks its internal state (Hunger, Happiness, Energy), reasons over its environment, and interacts with you via natural language chat and responsive action buttons.
+A Tamagotchi is a popular japanese gaming invention in the late 90s and early 2000s - a handheld digital virtual pet that users hatch, feed, play with, and care for through an egg-shaped electronic device.
 
-It can eat quantum treats, rest in standby mode, share spontaneous concise thoughts, and execute untrusted Python "trick scripts" securely inside **Cloud Run Nested Sandboxes (`sandbox do`)**. The sandbox can even dynamically calculate polygon math to design custom wearable SVG accessories (such as a royal crown) that render live on the pet's hologram!
+Agentgotchi is an AI-powered virtual pet companion that lives in Google Cloud Run! It combines a retro Tamagotchi-style pet management game with a modern AI agent powered by Gemini. It features an autonomous brain that tracks its internal pet state (Hunger, Happiness, Energy), reasons over its environment, and interacts with you via either chat and responsive action buttons.
+
+It can eat quantum treats, rest in standby mode, share spontaneous concise thoughts, and execute untrusted Python "trick scripts" securely inside **Cloud Run Nested Sandboxes (`sandbox do`)**. The sandbox can even dynamically calculate polygon math to design custom wearable SVG accessories (such as a royal crown) that render live on the pet's hologram! In addition, the app allows users to simulate exploits against the Cloud Run nested sandbox to showcase that the host container and its credentials remain secure even when malicious code is run in the sandbox.
 
 ---
 
