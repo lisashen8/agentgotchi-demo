@@ -77,8 +77,15 @@ Agentgotchi uses Vertex AI Application Default Credentials (ADC) to authenticate
 Use Google Cloud Build to package the application container from the project root:
 
 ```bash
-# Submit build to Cloud Build and tag into Artifact Registry / Cloud Run registry
-gcloud builds submit --tag "us-west1-docker.pkg.dev/${PROJECT_ID}/cloud-run-source-deploy/agentgotchi-cloudrun:latest" .
+# Optional: Ensure Artifact Registry repository exists for Cloud Run deployments
+gcloud artifacts repositories describe cloud-run-source-deploy --location=${REGION} &>/dev/null || \
+  gcloud artifacts repositories create cloud-run-source-deploy \
+    --repository-format=docker \
+    --location=${REGION} \
+    --description="Cloud Run source deployments"
+
+# Submit build to Cloud Build and tag into Artifact Registry
+gcloud builds submit --tag "${REGION}-docker.pkg.dev/${PROJECT_ID}/cloud-run-source-deploy/agentgotchi-cloudrun:latest" .
 ```
 
 *Note: The included `Dockerfile` installs Python 3.11, copies requirements, and configures Streamlit to listen on `PORT 8080`.*
@@ -91,11 +98,12 @@ Deploy the container as a Cloud Run Instance using `gcloud beta run instances cr
 
 ```bash
 gcloud beta run instances create ${INSTANCE_NAME} \
-  --image="us-west1-docker.pkg.dev/${PROJECT_ID}/cloud-run-source-deploy/agentgotchi-cloudrun:latest" \
+  --image="${REGION}-docker.pkg.dev/${PROJECT_ID}/cloud-run-source-deploy/agentgotchi-cloudrun:latest" \
   --region=${REGION} \
   --port=8080 \
   --cpu=2 \
   --memory=2Gi \
+  --restart-policy=always \
   --sandbox-launcher \
   --no-invoker-iam-check \
   --service-account="${SERVICE_ACCOUNT_NAME}@${PROJECT_ID}.iam.gserviceaccount.com" \
@@ -106,6 +114,7 @@ gcloud beta run instances create ${INSTANCE_NAME} \
 
 | Flag / Setting | Purpose |
 | :--- | :--- |
+| `--restart-policy=always` | Ensures the Cloud Run Instance container automatically restarts if the process exits or crashes, providing an always-on runtime. |
 | `--sandbox-launcher` | Mounts the gVisor sandbox launcher inside the container, enabling the nested execution environment (`sandbox do`) for untrusted Python scripts and exploit simulations. |
 | `--no-invoker-iam-check` | Disables IAM authorization at the network edge, making the Cloud Run Instance publicly accessible via its URL without requiring auth headers. |
 | `--service-account` | Attaches the identity granting `roles/aiplatform.user` access so the ADK agent can authenticate to Vertex AI seamlessly. |
@@ -139,11 +148,11 @@ To roll out code updates or adjust environment variables without recreating the 
 
 ```bash
 # 1. Rebuild the container image
-gcloud builds submit --tag "us-west1-docker.pkg.dev/${PROJECT_ID}/cloud-run-source-deploy/agentgotchi-cloudrun:latest" .
+gcloud builds submit --tag "${REGION}-docker.pkg.dev/${PROJECT_ID}/cloud-run-source-deploy/agentgotchi-cloudrun:latest" .
 
 # 2. Update the Cloud Run instance
 gcloud beta run instances update ${INSTANCE_NAME} \
-  --image="us-west1-docker.pkg.dev/${PROJECT_ID}/cloud-run-source-deploy/agentgotchi-cloudrun:latest" \
+  --image="${REGION}-docker.pkg.dev/${PROJECT_ID}/cloud-run-source-deploy/agentgotchi-cloudrun:latest" \
   --region=${REGION} \
   --update-env-vars="FORCE_RESTART=$(date +%s)"
 ```
