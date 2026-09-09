@@ -114,7 +114,20 @@ To deploy Agentgotchi to Cloud Run and enable the public preview Code Execution 
     --role="roles/aiplatform.user"
   ```
 
-### 2. Deploy as a Cloud Run Service
+### 2. Deploy as a Cloud Run Instance (Public Preview)
+You can deploy Agentgotchi as a non-autoscaled, cost-effective, long-lived VM Instance. For a full, step-by-step deployment and IAM configuration guide, see [Googleconfigurations.md](Googleconfigurations.md).
+
+```bash
+gcloud beta run instances create agentgotchi-instance \
+  --image="YOUR_IMAGE_URL_HERE" \
+  --region us-west1 \
+  --port=8080 \
+  --set-env-vars SECRET_API_KEY=top-secret-value,GOOGLE_GENAI_USE_VERTEXAI=1,GEMINI_MODEL=gemini-3.5-flash,GOOGLE_CLOUD_LOCATION=global \
+  --sandbox-launcher \
+  --no-invoker-iam-check
+```
+
+### 3. Alternative: Deploy as a Cloud Run Service
 Deploy the application from source using `gcloud beta` to access preview features and setting `--sandbox-launcher`:
 
 ```bash
@@ -128,22 +141,7 @@ gcloud beta run deploy agentgotchi-cloudrun \
   --region $REGION \
   --project $PROJECT_ID \
   --allow-unauthenticated \
-  --set-env-vars SECRET_API_KEY=top-secret-value,GOOGLE_GENAI_USE_VERTEXAI=1,GEMINI_MODEL=gemini-3.5-flash \
+  --set-env-vars SECRET_API_KEY=top-secret-value,GOOGLE_GENAI_USE_VERTEXAI=1,GEMINI_MODEL=gemini-3.5-flash,GOOGLE_CLOUD_LOCATION=global \
   --sandbox-launcher
 ```
 *(Note: The `--sandbox-launcher` flag mounts the `sandbox` binary inside your Cloud Run container at runtime, enabling untrusted Python code execution in isolated gVisor sandboxes via `sandbox do`.)*
-
-
-### 3. Alternative: Deploy as a Cloud Run Instance (Public Preview)
-You can deploy Agentgotchi as a non-autoscaled, cost-effective, long-lived VM Instance instead of an autoscaled Service:
-
-1. **Create the Instance:**
-   ```bash
-   gcloud beta run instances create agentgotchi-instance \
-     --image="YOUR_IMAGE_URL_HERE" \
-     --region us-west1 \
-     --port=8080 \
-     --set-env-vars SECRET_API_KEY=top-secret-value,GOOGLE_GENAI_USE_VERTEXAI=1 \
-     --sandbox-launcher \
-     --no-invoker-iam-check
-   ```
