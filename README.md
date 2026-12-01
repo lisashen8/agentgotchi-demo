@@ -56,10 +56,10 @@ flowchart TD
 ---
 
 ## Key Features
-- **💡 Cost-Effective Always-On Compute:** Leverages long-lived Cloud Run Instances (preview) to provide a cost-effective, persistent runtime ideally suited for continuous virtual pet state and background AI processing.
-- **🎩 AI Fashion Designer (Sandbox Crown Generator):** Untrusted Python math scripts calculate 7-point polygon coordinates dynamically in `sandbox do` and render royal crown SVG accessories on the pet's head, complete with an automatic 4.5-second JavaScript fade-out and state reset.
-- **🛡️ Sandbox Security Proof-of-Concept:** Built-in exploit testing presets demonstrate gVisor isolation in real time by blocking attempts to write to `/etc/passwd` or steal `GEMINI_API_KEY` from `/proc`.
-- **💬 Interactive ADK Chat:** Converse bidirectionally with your pet using Gemini; the agent automatically invokes tools in response to conversational requests.
+- **Cost-Effective Always-On Compute:** Leverages long-lived Cloud Run Instances (preview) to provide a cost-effective, persistent runtime ideally suited for continuous virtual pet state and background AI processing.
+- **AI Fashion Designer (Sandbox Crown Generator):** Untrusted Python math scripts calculate 7-point polygon coordinates dynamically in `sandbox do` and render royal crown SVG accessories on the pet's head, complete with an automatic 4.5-second JavaScript fade-out and state reset.
+- **Sandbox Security Proof-of-Concept:** Built-in exploit testing presets demonstrate gVisor isolation in real time by blocking attempts to write to `/etc/passwd` or steal `GEMINI_API_KEY` from `/proc`.
+- **Interactive ADK Chat:** Converse bidirectionally with your pet using Gemini; the agent automatically invokes tools in response to conversational requests.
 
 ---
 
